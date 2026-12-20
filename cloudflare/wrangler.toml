@@ -12,7 +12,7 @@ BOT_USERNAME = "Sokhoeurn_AI_Manager_Bot"
 [[d1_databases]]
 binding = "DB"
 database_name = "sokhoeurn-ai-manager-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "5150e819-3d2a-4a7e-895f-5bd661f5514b"
 migrations_dir = "migrations"
 
 # Reminders every 5 minutes + Weekly report Sunday 18:00 Asia/Phnom_Penh (11:00 UTC)
