@@ -1,0 +1,19 @@
+{
+  "name": "sokhoeurn-ai-manager-bot-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply sokhoeurn-ai-manager-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply sokhoeurn-ai-manager-db --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/bot.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250501.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.14.0"
+  }
+}

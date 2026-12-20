@@ -1,0 +1,26 @@
+name = "sokhoeurn-ai-manager-bot"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[vars]
+TIMEZONE = "Asia/Phnom_Penh"
+DEFAULT_LANGUAGE = "en"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+BOT_USERNAME = "Sokhoeurn_AI_Manager_Bot"
+
+# Replace database_id after running: npx wrangler d1 create sokhoeurn-ai-manager-db
+[[d1_databases]]
+binding = "DB"
+database_name = "sokhoeurn-ai-manager-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Reminders every 5 minutes + Weekly report Sunday 18:00 Asia/Phnom_Penh (11:00 UTC)
+[triggers]
+crons = ["*/5 * * * *", "0 11 * * 0"]
+
+# Required Cloudflare Worker Secrets (set via `wrangler secret put` or Dashboard):
+# - BOT_TOKEN
+# - ADMIN_IDS (comma-separated numeric Telegram IDs, e.g. "1267196279")
+# - GEMINI_API_KEY (optional, enables Jarvis & /ask)
+# - TELEGRAM_WEBHOOK_SECRET (random string used when registering setWebhook)
