@@ -1,4 +1,5 @@
 name = "sokhoeurn-ai-manager-bot"
+account_id = "2e1a6bb426a8a6b7709e33afce3ab3da"
 main = "src/index.ts"
 compatibility_date = "2025-05-01"
 
@@ -17,7 +18,7 @@ migrations_dir = "migrations"
 
 # Reminders every 5 minutes + Weekly report Sunday 18:00 Asia/Phnom_Penh (11:00 UTC)
 [triggers]
-crons = ["*/5 * * * *", "0 11 * * 0"]
+crons = ["*/5 * * * *", "0 11 * * SUN"]
 
 # Required Cloudflare Worker Secrets (set via `wrangler secret put` or Dashboard):
 # - BOT_TOKEN

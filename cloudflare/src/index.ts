@@ -51,7 +51,7 @@ export default {
     env: Env,
     ctx: ExecutionContext
   ): Promise<void> {
-    if (controller.cron === "0 11 * * 0") {
+    if (controller.cron === "0 11 * * SUN") {
       ctx.waitUntil(runWeeklyReport(env));
     } else {
       ctx.waitUntil(runReminderChecks(env));
